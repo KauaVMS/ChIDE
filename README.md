@@ -20,7 +20,7 @@ ChIDE is easily installed through the following steps:
 
 1.  Clone the Repository:
     ```bash
-    git clone https://github.com/yourusername/ChIDE.git
+    git clone https://github.com/KauaVMS/ChIDE.git
     ```
 2.  Install CustomTkinter:
     ```bash
