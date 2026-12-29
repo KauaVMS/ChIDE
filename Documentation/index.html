@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChIDE: Build Log</title>
+    <style>
+        :root {
+            --bg: linear-gradient(70deg,rgba(20, 18, 26, 1) 0%, rgba(46, 33, 71, 1) 30%, rgba(21, 17, 31, 1) 64%);
+            --text: #e0e0e0;
+            --text-muted: #959595;
+            --accent: #9577d8;
+            --border: #2a2535;
+            --code-bg: #0f0d14;
+            --link: #77BBFF;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Container mimics a GitHub Readme width */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: var(--text);
+        }
+
+        strong {
+            color: #fff;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Code blocks */
+        code {
+            background-color: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 0.9em;
+            color: #e0e0e0;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        /* Timeline / Version List */
+        .version-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .version-item {
+            margin-bottom: 2rem;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+            position: relative;
+        }
+
+        .version-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--border);
+            border-radius: 50%;
+        }
+
+        .version-item.active::before {
+            background: var(--accent);
+        }
+
+        .version-tag {
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            background: rgba(149, 119, 216, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .version-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            display: inline;
+        }
+
+        /* Callout boxes for insights */
+        .insight {
+            background: rgba(149, 119, 216, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .insight-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1a1720;
+            color: var(--accent);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>ChIDE <img src="ChIDE.svg"></img></h1>
+            <p class="subtitle">A build log: From "I need a better notepad" to a custom IDE architecture.</p>
+        </header>
+
+        <section>
+            <h2>An introduction to why I even created this</h2>
+            <p>
+                Six months ago, I hit a wall. My dev machine had 8GB of RAM, and trying to run Visual Studio Code with even two extensions would make my computer choke. I needed a text editor that was lightweight, fast, and didn't eat up all my memory.
+            </p>
+            <p>
+                I looked at Rust and its GUI toolkits, but I didn't have the time to learn the language and toolchain just to build a text editor (I mean, I AM extremely ambitious and would definitely do something like that, but I was in the middle of other projects, and I needed something <em>now</em>). That's why I chose Python. It wasn't because I thought Python was "fast", it's definitely not, however, that along with Tkinter allowed me to actually build something fast enough to fit my time and allow me to continue my regular development routine.
+            </p>
+            <p>
+                ChIDE started as a simple script to open files and switch between tabs. Over the next 6 months, as I learned more about how compilers for other projects (check out Chimp, a full programming language built in C), threads, and memory management work, the project evolved into something much more complex.
+            </p>
+        </section>
+
+        <section>
+            <h2>The Evolution</h2>
+            <p>
+                What started as a "notepad with tabs" gradually became a proper IDE. Here is how the architecture changed over time.
+            </p>
+
+            <ul class="version-list">
+		<li class="version-item">
+                    <span class="version-tag">V0</span>
+                    <span class="version-title">The Notepad</span>
+                    <p>
+                        Previously to building this, I was working with Unity 2023 and VSCode, the problem is that VSCode by itself can take up to 3GBs depending on your settings. Add Unity's GameEngine Inspector and the Runtime system, it was almost impossible for me continue utilizing my computer.
+                    </p>
+
+                    <p>
+                        Because of this, during a few weeks, I actually regressed to programming in NotePad. This made me realize programming without a full IDE was not as horrible as I remembered, but the lack of tabs to separate my code (I needed to have 5-10 windows open at once) and the bright white background were extremely bothering.
+                    </p>
+                </li>
+                <li class="version-item">
+                    <span class="version-tag">V1</span>
+                    <span class="version-title">The Notepad</span>
+                    <p>
+                        All of that led to the first version of ChIDE, which was at the time, known as <strong>CheetoIDE</strong> between me and some of my friends. It was an extremely basic <code>tkinter</code> window. Horizontal buttons to switch between files. No syntax highlighting. Just saving and loading text.
+                    </p>
+                    <p>
+                        It wasn't terrible, just extremely simple, it was entirely made just to fix the problems I had with NotePad, it had tabs, and it was dark-themed (and purple, which just looks nice in my eyes).
+                    </p>
+                </li>
+
+                <li class="version-item">
+                    <span class="version-tag">V2</span>
+                    <span class="version-title">The Visual Polish</span>
+                    <p>
+                        After a bit of time using it, I realized that if I was going to use this every day, it needed to look nice. Standard Tkinter looks like it was created in 1991 (which is actually true). I switched to <strong>CustomTkinter</strong> which was just a lot nicer visually, and didn't really raise my RAM usage too much. It was still lightweight, basic, just a bit more acceptable visually.
+                    </p>
+                </li>
+
+                <li class="version-item">
+                    <span class="version-tag">V2.5</span>
+                    <span class="version-title">The Hardcoded Experiment</span>
+                    <p>
+                        You can get really far into projects without any Syntax-Highlighting, but the moment your code really starts to grow, it is torturous to move through it without any visual cues of what is going on. I tried to add C# support by hardcoding keywords into the script. It worked, but it was messy. Every time I wanted to support another language, I'd have to edit the main code. This led me to think about an old game project of mine, where I used JSON and a simple python script to allow players to make basic mods/addons.
+                    </p>
+                </li>
+
+                <li class="version-item">
+                    <span class="version-tag">V3</span>
+                    <span class="version-title">The JSON Architecture</span>
+                    <p>
+                        The biggest leap. I moved all language rules (keywords, colors, comments) into JSON files. Now, the IDE doesn't know what C# is, it just reads a config file. This made the IDE language-agnostic.
+                    </p>
+                    <p>
+                        This version still presented extreme flaws. The highlighting algorithm was extremely slow and computationally expensive. Holding down a key in a 30 line-long file would bring the RAM usage up higher than even Visual Studio.
+                    </p>
+                </li>
+
+                <li class="version-item">
+                    <span class="version-tag">V4</span>
+                    <span class="version-title">Expanding Languages</span>
+                    <p>
+                        Around this time I started working on <strong>Chimp</strong>, a simple interpreted programming language. This led to me working with C a lot, which means I had to deal with GCC, and by extension, a lot of shell and command-prompt.
+                    </p>
+                    <p>
+                        This lead to me starting to implement a simple Shell into my program, with the intent of making it possible to run C applications from inside my IDE. It worked to an extent, I was fully able to send commands to CMD, and retrieve some output, however it was highly limited, and the Shell was not persistent, leading to me having to manage everything with Absolute Paths.
+                    </p>
+                    <p>
+                        My studies on programming language development additionally led me to understanding a bit of basic tokenization and parsing, which was utilized to make the Syntax Highlighter a bit better on this version.
+                    </p>
+                </li>
+
+                <li class="version-item active">
+                    <span class="version-tag">V5</span>
+                    <span class="version-title">The Persistent Shell</span>
+                    <p>
+                        The current version. I finished the integrated terminal, making so that the shell stays open (using <code>Popen</code>) and allowing for interactive commands. This also means some languages may actually be ran from the IDE itself, and makes developing for C and other languages a lot easier.
+                    </p>
+                    <p>
+                        As a final touch to the Syntax-Highlighter, I realized my tokens could be easily sent to a Python dict, and looked up as a Hash-Table, thus allowing for O(1) complexity, instead of O(n). This was an extreme leap in performance for the IDE.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technical Deep Dive</h2>
+            <p>
+                As I learned more, I ran into some classic programming problems. Here’s how I solved them.
+            </p>
+
+            <h3>1. The "Frozen UI" Problem</h3>
+            <p>
+                When I first tried to run a program (like compiling a C file), the entire IDE would freeze until the compilation finished. This is because the code was running on the main thread, which also handles the UI.
+            </p>
+            <p>
+                <strong>The Solution:</strong> I utilized <em>multithreading</em>. Generally I utilize this in Unity and other Game Engines for allowing separate events to be run in a single script at the same time. In this scenario, when you run code, it spins up a background thread. The UI stays responsive, and the output is streamed back to the console safely using <code>canvas.after(0, callback)</code> to ensure we’re not updating the UI from the wrong thread.
+            </p>
+
+            <h3>2. Syntax Highlighting Performance</h3>
+            <p>
+                In V3, I used a list of lists to store keywords. To find if a word was a keyword, I had to loop through the list. For small files, this was fine. But as I started coding larger scripts, the highlighting started to lag behind my typing.
+            </p>
+            <p>
+                <strong>The Solution:</strong> The concept of dictionaries, and more importantly <strong>Hash Tables</strong> was something I learned about while writting a Parser and Evaluator for my programming language, it is the same concept used to fix this problem, and ultimately a beautiful concept in informatics.
+            </p>
+
+            <h3>3. The Persistent Shell</h3>
+            <p>
+                Most simple IDEs just run a command and show the output. I wanted an integrated terminal like VS Code, where I could type <code>cd</code> or <code>Python</code> and have it stay in that state.
+            </p>
+            <p>
+                <strong>The Solution:</strong> I used <code>subprocess.Popen</code> to keep a shell process alive. The challenge here was parsing the output. The shell prints prompts (like <code>C:\Users\Me></code>) that I didn't want to see. I used a simple regex to strip those out before displaying the text. The Shell's stream is not in the Threads of the IDE, so multiple Threads for checking is necessary.
+            </p>
+
+            <h3>4. Keeping a Project Alive</h3>
+            <p>
+                Building an IDE is something that is highly unecessary for most in the modern days, I wont say my approach was better than just installing Emacs or NotePad++, but it was fun and it solved my issues. I believe programming shouldn't always be about what is the most efficient manner to solve an unsolved problem. Of course, when working in a company it is necessary to solve problems efficiently and not just look for a fun approach. But when you can do something like this, sometimes it's just fun to do it.
+            </p>
+            <h2>You will almost always learn more about coding solving problems for the passion of doing it, than for the sake of efficiency</h2>
+        </section>
+
+        <section>
+            <h2>Performance Benchmarks</h2>
+            <p>
+                I ran a few quick benchmarks to see if the optimizations actually mattered. I tested the syntax highlighter on a ~15KB C# file.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>Method</th>
+                        <th>Avg Time</th>
+                        <th>Complexity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>V3</td>
+                        <td>List Iteration</td>
+                        <td>1.50 ms</td>
+                        <td>O(n)</td>
+                    </tr>
+                    <tr>
+                        <td>V5</td>
+                        <td>Dict Lookup</td>
+                        <td>0.84 ms</td>
+                        <td>O(1)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                It’s not a huge difference in milliseconds, but when you’re typing fast, that latency adds up. Getting it down to O(1) was worth it for the feel of the editor.
+            </p>
+        </section>
+
+        <footer>
+            <p>Built with Python 3 and CustomTkinter. No frameworks, no build tools, just standard library and a few pip packages.</p>
+            <p>Kauã VMS - 2026</p>
+        </footer>
+    </div>
+
+</body>
+</html>
