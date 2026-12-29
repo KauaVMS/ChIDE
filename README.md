@@ -2,7 +2,7 @@
 
 **ChIDE** is a lightweight, high-performance Integrated Development Environment (IDE) built with Python and CustomTkinter. Designed for speed and simplicity, it supports multiple languages, syntax highlighting, and an integrated persistent terminal.
 
-![ChIDE Logo](Documentation/ChIDE.svg)
+<img src="Documentation/ChIDE.svg" width="300px">
 
 ## Key Features
 
