@@ -1,0 +1,14 @@
+{
+	"name": "C",
+	"extensions": ["c", "h"],
+	"keywords": [
+		["printf", "scanf", "fprintf", "fscanf", "sprintf", "sscanf", "vprintf", "vscanf", "vfprintf", "vfscanf","vsprintf", "vsscanf","getchar", "putchar", "getc", "putc", "fgetc", "fputc", "gets_s", "puts", "fopen", "fclose", "feof", "ferror", "clearerr", "fflush", "fread", "fwrite", "fseek", "ftell", "rewind", "fgetpos", "fsetpos", "setbuf", "setvbuf", "ungetc"],
+		["#include", "#define", "#undef", "#if", "#ifdef", "#ifndef", "#else", "#elif", "#endif", "#error", "#pragma", "#line", "#_Pragma"],
+		["if", "else", "switch", "case", "default","while", "do", "for", "break", "continue","goto", "return", "sizeof", "const", "volatile", "restrict", "_Atomic", "auto", "register", "static", "extern", "typedef", "struct", "union", "enum", "inline", "noreturn", "static_assert", "_Alignas", "_Alignof", "_Generic", "_Thread_local"], 
+		["void", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "_Bool", "_Complex", "_Imaginary", "true", "false"]
+	],
+	"colors": ["orange", "green", "orange", "blue"],
+	"separators": ["|", "!", ";", "\n", " ", "\t", ".", ",", "(", ")", "{", "}", "[", "]", "\r", "\n", "=", "+", "*", "-", "/", "<", ">", ""],
+	"commentmarker": ["//", "#"],
+	"startcommand": "cmd /k gcc ?f"
+}

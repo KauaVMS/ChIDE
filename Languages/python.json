@@ -1,0 +1,9 @@
+{
+	"name": "Python",
+	"extensions": ["py", "pyw"],
+	"keywords": [["try", "except", "is", "not", "and", "or", "def", "for", "while", "if", "else", "return", "in", "import", "from", "as", "pass"], ["True", "False", "None", "global"], ["split", "values", "rpartition", "lpartition", "print", "len", "append", "int", "str", "float", "bool", "list", "open", "write", "read", "replace", "lambda", "strip", "range"]],
+	"colors": ["orange", "blue", "green"],
+	"separators": [":", "\n", " ", "\t", ".", ",", "(", ")", "{", "}", "[", "]", "\r", "\n", "=", "+", "*", "-", "/", ""],
+	"commentmarker": ["#"],
+	"startcommand": "start ?f"
+}

@@ -1,0 +1,12 @@
+{
+	"name": "C#",
+	"extensions": ["cs", "csproj"],
+	"keywords": [
+		["get", "do", "break", "continue", "struct", "interface", "enum", "delegate", "record", "event", "yield", "try", "catch", "finally", "throw", "lock", "set", "void", "class", "for", "while", "foreach", "if", "else", "return", "using", "namespace", "switch", "case", "abstract", "async", "const", "extern", "internal", "override", "private", "protected", "public", "readonly", "sealed", "static", "unsafe", "virtual", "volatile"], 
+		["new", "var", "int", "float", "bool", "string", "char", "Vector3", "Vector2", "double", "decimal", "object", "dynamic", "List", "true", "false"], 
+		["Console", "Program", "System", "Random"]],
+	"colors": ["orange", "blue", "green"],
+	"separators": ["|", "!", ";", "\n", " ", "\t", ".", ",", "(", ")", "{", "}", "[", "]", "\r", "\n", "=", "+", "*", "-", "/", "<", ">", ""],
+	"commentmarker": ["//"],
+	"startcommand": "dotnet run ?f"
+}
