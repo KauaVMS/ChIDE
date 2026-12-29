@@ -209,14 +209,7 @@ def Highlights(fulltext = False):
 	acc = ""
 
 	while count < len(fulltext):
-		if fulltext[count:count+len(commentmarker)] == commentmarker:
-			startindex = count
-			
-			while count < len(fulltext) and fulltext[count] != "\n":
-				count += 1
-
-			entry.tag_add("green", f"{start}+{startindex}c", f"{start}+{count}c")
-		elif fulltext[count].isalpha():
+		if fulltext[count].isalpha():
 			startindex = count
 
 			while count < len(fulltext) and (fulltext[count].isalnum() or fulltext[count] == "_"):
@@ -236,6 +229,15 @@ def Highlights(fulltext = False):
 				count += 1
 
 			entry.tag_add("red", f"{start}+{startindex}c", f"{start}+{count+1}c")
+		else:
+			for cm in commentmarker:
+				if fulltext[count:count+len(cm)] == cm:
+					startindex = count
+					
+					while count < len(fulltext) and fulltext[count] != "\n":
+						count += 1
+
+					entry.tag_add("green", f"{start}+{startindex}c", f"{start}+{count}c")
 
 		count += 1	
 
